@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel | Portafolio web</title>
+<meta name="description" content="Portafolio de proyectos universitarios de Samuel, estudiante de desarrollo de software en la Universidad Don Bosco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var guardado = null;
+  try { guardado = localStorage.getItem("tema"); } catch (e) {}
+  var oscuro = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-tema", guardado || (oscuro ? "oscuro" : "claro"));
+})();
+</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="saltar" href="#proyectos">Ir a proyectos</a>
+
+<header class="barra">
+  <div class="contenedor barra-interior">
+    <a class="marca" href="#inicio" id="marca-nombre">Samuel</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="tema" id="boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="contenedor">
+      <p class="hero-rol" id="hero-rol"></p>
+      <h1 id="hero-titular"></h1>
+      <p class="hero-resumen" id="hero-resumen"></p>
+      <div class="hero-acciones">
+        <a class="boton primario" href="#proyectos">Ver proyectos</a>
+        <a class="boton" href="#contacto">Contactarme</a>
+      </div>
+      <ul class="tecnologias" id="hero-tecnologias" aria-label="Tecnologías que uso"></ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="proyectos">
+    <div class="contenedor">
+      <h2>Proyectos web</h2>
+      <p class="seccion-intro">Trabajos de la universidad que puedes abrir y probar. Filtra por tecnología para ver solo los que te interesan.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar proyectos por tecnología"></div>
+      <div class="cuadricula" id="lista-proyectos"></div>
+      <p class="vacio" id="sin-resultados" hidden>No hay proyectos con esa tecnología todavía.</p>
+    </div>
+  </section>
+
+  <section class="seccion" id="sobre-mi">
+    <div class="contenedor">
+      <h2>Sobre mí</h2>
+      <div class="texto-largo" id="sobre-mi-texto"></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="contacto">
+    <div class="contenedor">
+      <h2>Contacto</h2>
+      <p class="seccion-intro">Escríbeme si quieres ver un proyecto más a fondo o hablar de una oportunidad.</p>
+      <ul class="enlaces-contacto" id="lista-contacto"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p id="pie-texto"></p>
+  </div>
+</footer>
+
+<dialog class="visor" id="visor" aria-labelledby="visor-titulo">
+  <div class="visor-contenido">
+    <div class="visor-cabecera">
+      <h3 class="visor-titulo" id="visor-titulo"></h3>
+      <button class="boton boton-chico" id="visor-cerrar" type="button">Cerrar</button>
+    </div>
+    <img class="visor-imagen" id="visor-imagen" alt="">
+    <p class="visor-texto" id="visor-texto"></p>
+    <div class="visor-pie">
+      <button class="boton boton-chico" id="visor-anterior" type="button">Anterior</button>
+      <span id="visor-contador"></span>
+      <button class="boton boton-chico" id="visor-siguiente" type="button">Siguiente</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
