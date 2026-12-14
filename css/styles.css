@@ -416,6 +416,27 @@ a { color: inherit; }
   font-weight: 500;
 }
 
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3rem;
+}
+.hero-foto {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border: 2px solid var(--tinta);
+  border-radius: 4px;
+  box-shadow: 8px 8px 0 var(--marca);
+  background: var(--tarjeta);
+}
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-foto { order: -1; width: 160px; height: 160px; box-shadow: 5px 5px 0 var(--marca); }
+}
+
 @media (max-width: 640px) {
   .menu { display: none; }
   .hero { padding: 4rem 0 3.5rem; }

@@ -157,6 +157,7 @@
   function pintarPerfil() {
     document.title = PERFIL.nombre + " | Portafolio web";
     document.getElementById("marca-nombre").textContent = PERFIL.nombre;
+    document.getElementById("hero-foto").alt = "Foto de " + PERFIL.nombre;
     document.getElementById("hero-rol").textContent = PERFIL.rol;
     document.getElementById("hero-titular").textContent = PERFIL.titular;
     document.getElementById("hero-resumen").textContent = PERFIL.resumen;
